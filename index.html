@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faldeos La Lajuela · Aire de Valle · Cabañas &amp; Vida de Campo</title>
+  <meta name="description" content="Cabañas soleadas en Faldeos La Lajuela. Reserva directa sin intermediarios con tinas calientes, desayunos, camas de cuarzo, autos antiguos y fauna libre." />
+  <meta property="og:title" content="Faldeos La Lajuela · Cabañas en el Valle" />
+  <meta property="og:description" content="Descanso familiar y en pareja en cabañas equipadas con animales en libertad. Reserva directo por WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- 1. HEADER RESORT LUMINOSO -->
+  <header class="site-header" data-header>
+    <div class="container header-bar">
+      <a href="#inicio" class="brand" aria-label="Faldeos La Lajuela - Inicio">
+        <span class="sun-emblem" aria-hidden="true">☀</span>
+        <span class="brand-titles">
+          <strong>Faldeos La Lajuela</strong>
+          <small>Cabañas · Valle &amp; Fauna Libre</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Abrir menú"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="menu" class="site-nav" aria-label="Navegación principal">
+        <div class="nav-pill-group">
+          <a href="#cabanas">Cabañas</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#porque">Por qué elegirnos</a>
+          <a href="#galeria">Galería</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#comentarios">Comentarios</a>
+          <a href="#historia">Historia</a>
+        </div>
+        <a href="#contacto" class="btn btn-coral nav-cta">Reservar directo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 2. HERO PANORÁMICO EN TRÍPTICO DE ARCOS + CÁPSULA FLOTANTE DE RESERVA -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <!-- Cabecera editorial asimétrica -->
+        <div class="hero-editorial-top">
+          <div class="hero-headline-col">
+            <span class="sun-pill" data-float>Reserva Directa con Dueños · La Lajuela</span>
+            <h1 id="hero-title">
+              Días de sol en tu cabaña
+              <span class="inline-photo-pill" aria-hidden="true">
+                <img src="./stock-fotos/desayuno.jpg" alt="" />
+              </span>
+              entre cerros verdes y <em>fauna en libertad</em>
+              <span class="inline-photo-pill" aria-hidden="true">
+                <img src="./stock-fotos/alpaca.jpg" alt="" />
+              </span>
+            </h1>
+          </div>
+
+          <div class="hero-intro-col">
+            <p class="hero-sub">
+              Cabañas amplias y 100% equipadas para familias y parejas, con terrazas privadas, tinas calientes, desayunos de campo y animales circulando libres.
+            </p>
+            <div class="hero-actions">
+              <a href="#contacto" class="btn btn-coral btn-lg">Cotizar por WhatsApp</a>
+              <a href="#cabanas" class="btn btn-navy-ghost btn-lg">Conocer las cabañas</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tríptico panorámico de 3 arcos fotográficos -->
+        <div class="hero-triptych" data-reveal>
+          <figure class="triptych-side">
+            <img src="./stock-fotos/interior-1.jpg" data-parallax alt="Dormitorio principal luminoso en madera" width="1376" height="768" />
+            <figcaption>Dormitorios cálidos</figcaption>
+          </figure>
+
+          <figure class="triptych-center">
+            <img src="./stock-fotos/hero.jpg" data-parallax alt="Vista panorámica de las cabañas en Faldeos La Lajuela" width="1376" height="768" fetchpriority="high" />
+            <figcaption>Cabañas independientes rodeadas de praderas y fauna libre</figcaption>
+          </figure>
+
+          <figure class="triptych-side">
+            <img src="./stock-fotos/tina-caliente.jpg" data-parallax alt="Tina caliente privada al atardecer" width="1376" height="768" />
+            <figcaption>Tinas calientes al atardecer</figcaption>
+          </figure>
+        </div>
+
+        <!-- Isla flotante de reserva rápida (#form-hero) -->
+        <div class="booking-island hero-booking-bar" data-reveal>
+          <form id="form-hero" class="island-form" novalidate aria-label="Consulta rápida de disponibilidad">
+            <div class="island-field">
+              <label for="hero-llegada">Fecha de llegada</label>
+              <input type="date" id="hero-llegada" name="llegada" required />
+            </div>
+
+            <div class="island-field">
+              <label for="hero-noches">Noches</label>
+              <select id="hero-noches" name="noches" required>
+                <option value="1">1 noche</option>
+                <option value="2" selected>2 noches</option>
+                <option value="3">3 noches</option>
+                <option value="4">4 noches</option>
+                <option value="5">5 noches</option>
+                <option value="6">6+ noches</option>
+              </select>
+            </div>
+
+            <div class="island-field">
+              <label for="hero-personas">Personas</label>
+              <select id="hero-personas" name="personas" required>
+                <option value="1">1 persona</option>
+                <option value="2" selected>2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5">5 personas</option>
+                <option value="6">6+ personas</option>
+              </select>
+            </div>
+
+            <div class="island-btn-wrap">
+              <button type="submit" class="btn btn-coral btn-block">Consultar disponibilidad</button>
+            </div>
+
+            <div class="island-foot">
+              <p id="hero-bar-status" class="qb-status" role="status" aria-live="polite"></p>
+              <a href="#contacto" class="qb-more">¿Deseas agregar desayuno, tina caliente o cuarzo? Ir al formulario completo →</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CABAÑAS: COLLAGE BENTO ASIMÉTRICO + PÍLDORAS DE EQUIPAMIENTO -->
+    <section id="cabanas" class="section section-cabanas" aria-labelledby="cabanas-title">
+      <div class="container">
+        <div class="resort-head" data-reveal>
+          <span class="kicker">01 · Nuestras Cabañas</span>
+          <h2 id="cabanas-title">Espacios luminosos listos para llegar y descansar</h2>
+        </div>
+
+        <div class="cabin-collage-bento" data-reveal>
+          <article class="collage-hero-card">
+            <img src="./stock-fotos/interior-1.jpg" data-parallax alt="Dormitorio principal con vista al campo" loading="lazy" width="1376" height="768" />
+            <div class="collage-overlay">
+              <span class="pill-tag">Descanso Principal</span>
+              <h3>Dormitorios soleados con vista al valle</h3>
+              <p>Camas vestidas con ropa de abrigo suave y ventanales directos hacia los cerros. <strong>[COMPLETAR: distribución de camas]</strong>.</p>
+            </div>
+          </article>
+
+          <div class="collage-side-col">
+            <article class="collage-horizontal-card">
+              <img src="./stock-fotos/interior-2.jpg" alt="Cocina equipada y comedor de madera" loading="lazy" width="1376" height="768" />
+              <div class="ch-body">
+                <span class="pill-tag">Vida Interior</span>
+                <h3>Cocina equipada y estar cálido</h3>
+                <p>Comedor familiar, refrigerador, vajilla completa y calefacción. <strong>[COMPLETAR]</strong></p>
+              </div>
+            </article>
+
+            <article class="collage-horizontal-card">
+              <img src="./stock-fotos/exterior-1.jpg" alt="Terraza privada frente a las praderas" loading="lazy" width="1376" height="768" />
+              <div class="ch-body">
+                <span class="pill-tag">Vida Exterior</span>
+                <h3>Terraza techada privada</h3>
+                <p>Galería propia en cada cabaña para desayunar al sol mirando las praderas. <strong>[COMPLETAR]</strong></p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Píldoras de especificaciones -->
+        <div class="specs-pills-row" data-reveal>
+          <div class="spec-capsule">
+            <small>Capacidad por cabaña</small>
+            <strong>[COMPLETAR: ej. 2 a 6 huéspedes]</strong>
+          </div>
+          <div class="spec-capsule">
+            <small>Comodidades</small>
+            <strong>[COMPLETAR: cocina, parrilla, Wi-Fi, estacionamiento]</strong>
+          </div>
+          <div class="spec-capsule">
+            <small>Horarios</small>
+            <strong>Check-in / out: [COMPLETAR]</strong>
+          </div>
+          <div class="spec-capsule">
+            <small>Valores directos</small>
+            <strong>Tarifa por noche: [COMPLETAR]</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UBICACIÓN: POSTAL DE VIAJE Y SELLOS DE RUTA -->
+    <section id="ubicacion" class="section section-sage" aria-labelledby="ubicacion-title">
+      <div class="container postcard-layout">
+        <figure class="postcard-map" data-reveal>
+          <img src="./assets/mapa.svg" alt="Mapa ilustrado de Faldeos La Lajuela" loading="lazy" width="800" height="600" />
+          <figcaption>Mapa referencial · Sector Faldeos La Lajuela</figcaption>
+        </figure>
+
+        <div class="postcard-details" data-reveal>
+          <span class="kicker">02 · Ubicación y Acceso</span>
+          <h2 id="ubicacion-title">Tranquilidad campestre en La Lajuela</h2>
+          <p class="lead-compact">
+            Rodeados de cerros suaves y aire puro, con acceso expedito para todo tipo de vehículos.
+          </p>
+
+          <div class="stamp-grid-2">
+            <div class="stamp-card">
+              <span>Dirección</span>
+              <strong>[COMPLETAR: Ruta y kilómetro en La Lajuela]</strong>
+            </div>
+            <div class="stamp-card">
+              <span>Comuna y Región</span>
+              <strong>[COMPLETAR: Comuna y Región]</strong>
+            </div>
+            <div class="stamp-card">
+              <span>Distancias</span>
+              <strong>[COMPLETAR: minutos desde centro urbano]</strong>
+            </div>
+            <div class="stamp-card">
+              <span>Ubicación GPS</span>
+              <strong>Enviada por WhatsApp al reservar [COMPLETAR]</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POR QUÉ ELEGIRNOS: RETRATOS EN ARCO DE FAUNA LIBRE -->
+    <section id="porque" class="section" aria-labelledby="porque-title">
+      <div class="container">
+        <div class="resort-head" data-reveal>
+          <span class="kicker">03 · Por Qué Elegirnos</span>
+          <h2 id="porque-title">Privacidad en tu cabaña y animales libres en el jardín</h2>
+        </div>
+
+        <div class="resort-badges-3" data-reveal>
+          <div class="r-badge-item">
+            <span class="r-icon">🏡</span>
+            <div>
+              <h3>Cabañas independientes</h3>
+              <p>Amplia separación entre unidades para tu tranquilidad.</p>
+            </div>
+          </div>
+          <div class="r-badge-item">
+            <span class="r-icon">💬</span>
+            <div>
+              <h3>Trato directo con dueños</h3>
+              <p>Sin comisiones externas, todo coordinado por WhatsApp.</p>
+            </div>
+          </div>
+          <div class="r-badge-item">
+            <span class="r-icon">✨</span>
+            <div>
+              <h3>Bienestar en el predio</h3>
+              <p>Tinas calientes, cuarzo, desayunos y paseos clásicos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Retratos en Arco Botánico de la Fauna Libre -->
+        <div class="arch-fauna-grid" data-reveal>
+          <article class="arch-animal">
+            <div class="arch-frame">
+              <img src="./stock-fotos/pavo.jpg" alt="Pavo real caminando libre" loading="lazy" width="1200" height="896" />
+            </div>
+            <h4>Pavos reales</h4>
+            <p>Lucen su plumaje colorido frente a las terrazas.</p>
+          </article>
+
+          <article class="arch-animal">
+            <div class="arch-frame">
+              <img src="./stock-fotos/ciervo.jpg" alt="Ciervo en libertad en el bosque" loading="lazy" width="1264" height="848" />
+            </div>
+            <h4>Ciervos</h4>
+            <p>Recorren en calma los prados al amanecer.</p>
+          </article>
+
+          <article class="arch-animal">
+            <div class="arch-frame">
+              <img src="./stock-fotos/alpaca.jpg" alt="Alpaca curiosa en las praderas" loading="lazy" width="1200" height="896" />
+            </div>
+            <h4>Alpacas</h4>
+            <p>Dóciles y amigables durante tus paseos.</p>
+          </article>
+
+          <article class="arch-animal">
+            <div class="arch-frame">
+              <img src="./stock-fotos/llama.jpg" alt="Llama libre con cerros de fondo" loading="lazy" width="1264" height="848" />
+            </div>
+            <h4>Llamas</h4>
+            <p>Compañeras tranquilas del paisaje rural.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GALERÍA: LOOKBOOK EDITORIAL (INTERIORES Y EXTERIORES) -->
+    <section id="galeria" class="section section-sage" aria-labelledby="galeria-title">
+      <div class="container">
+        <div class="lookbook-top" data-reveal>
+          <div>
+            <span class="kicker">04 · Galería Fotográfica</span>
+            <h2 id="galeria-title">Interiores acogedores y exteriores vivos</h2>
+          </div>
+
+          <div class="gallery-filters" role="group" aria-label="Filtrar galería">
+            <button type="button" class="filter-btn is-active" data-gallery-filter="all" aria-pressed="true">Todas (6)</button>
+            <button type="button" class="filter-btn" data-gallery-filter="interiores" aria-pressed="false">Interiores (3)</button>
+            <button type="button" class="filter-btn" data-gallery-filter="exteriores" aria-pressed="false">Exteriores (3)</button>
+          </div>
+        </div>
+
+        <!-- Interiores -->
+        <div class="lookbook-group" data-gallery-group="interiores" data-reveal>
+          <div class="lookbook-label">
+            <h3>Interiores de las cabañas</h3>
+            <span>Toca cualquier foto para ampliar</span>
+          </div>
+          <div class="lookbook-row-3">
+            <figure class="lookbook-card" data-lightbox-src="./stock-fotos/interior-1.jpg" tabindex="0" role="button" aria-label="Ampliar dormitorio">
+              <img src="./stock-fotos/interior-1.jpg" alt="Dormitorio principal con ventanal" loading="lazy" width="1376" height="768" />
+              <figcaption>Dormitorio principal luminoso</figcaption>
+            </figure>
+            <figure class="lookbook-card lookbook-card--arch" data-lightbox-src="./stock-fotos/interior-2.jpg" tabindex="0" role="button" aria-label="Ampliar estar comedor">
+              <img src="./stock-fotos/interior-2.jpg" alt="Estar y cocina equipada" loading="lazy" width="1376" height="768" />
+              <figcaption>Estar y cocina equipada</figcaption>
+            </figure>
+            <figure class="lookbook-card" data-lightbox-src="./stock-fotos/interior-3.jpg" tabindex="0" role="button" aria-label="Ampliar detalles de madera">
+              <img src="./stock-fotos/interior-3.jpg" alt="Rincón interior en madera cálida" loading="lazy" width="1376" height="768" />
+              <figcaption>Detalles cálidos en madera</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Exteriores -->
+        <div class="lookbook-group" data-gallery-group="exteriores" data-reveal>
+          <div class="lookbook-label">
+            <h3>Exteriores, terrazas y fauna</h3>
+            <span>Praderas abiertas y naturaleza</span>
+          </div>
+          <div class="lookbook-row-3">
+            <figure class="lookbook-card lookbook-card--arch" data-lightbox-src="./stock-fotos/exterior-1.jpg" tabindex="0" role="button" aria-label="Ampliar terraza privada">
+              <img src="./stock-fotos/exterior-1.jpg" alt="Terraza privada frente a los cerros" loading="lazy" width="1376" height="768" />
+              <figcaption>Terrazas soleadas privadas</figcaption>
+            </figure>
+            <figure class="lookbook-card" data-lightbox-src="./stock-fotos/exterior-2.jpg" tabindex="0" role="button" aria-label="Ampliar senderos">
+              <img src="./stock-fotos/exterior-2.jpg" alt="Senderos y praderas verdes" loading="lazy" width="1376" height="768" />
+              <figcaption>Senderos y jardines</figcaption>
+            </figure>
+            <figure class="lookbook-card lookbook-card--arch" data-lightbox-src="./stock-fotos/exterior-3.jpg" tabindex="0" role="button" aria-label="Ampliar fauna en pradera">
+              <img src="./stock-fotos/exterior-3.jpg" alt="Animales circulando libres frente a las cabañas" loading="lazy" width="1376" height="768" />
+              <figcaption>Fauna libre alrededor de las cabañas</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SERVICIOS ADICIONALES: CÁPSULAS HORIZONTALES DIVIDIDAS -->
+    <section id="servicios" class="section" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="resort-head" data-reveal>
+          <span class="kicker">05 · Experiencias para Huéspedes</span>
+          <h2 id="servicios-title">Personaliza tu escapada con servicios únicos</h2>
+        </div>
+
+        <div class="split-capsules-grid">
+          <article class="split-service-capsule" data-reveal>
+            <div class="sc-img">
+              <img src="./stock-fotos/autos-antiguos.jpg" alt="Paseo en auto antiguo clásico" loading="lazy" width="1376" height="768" />
+            </div>
+            <div class="sc-body">
+              <span class="pill-tag">Paseo Clásico</span>
+              <h3>Tours en autos antiguos</h3>
+              <p>Recorridos por el valle en vehículos de colección restaurados. <strong>[COMPLETAR]</strong></p>
+              <button type="button" class="btn-service-toggle" data-add-service="Autos antiguos" aria-pressed="false">
+                + Sumar a mi consulta
+              </button>
+            </div>
+          </article>
+
+          <article class="split-service-capsule" data-reveal>
+            <div class="sc-img">
+              <img src="./stock-fotos/desayuno.jpg" alt="Desayuno campestre servido en terraza" loading="lazy" width="1376" height="768" />
+            </div>
+            <div class="sc-body">
+              <span class="pill-tag">Gastronomía</span>
+              <h3>Desayunos de campo</h3>
+              <p>Pan fresco, huevos, fruta y café servidos en tu cabaña. <strong>[COMPLETAR]</strong></p>
+              <button type="button" class="btn-service-toggle" data-add-service="Desayunos" aria-pressed="false">
+                + Sumar a mi consulta
+              </button>
+            </div>
+          </article>
+
+          <article class="split-service-capsule" data-reveal>
+            <div class="sc-img">
+              <img src="./stock-fotos/tina-caliente.jpg" alt="Tina caliente privada al aire libre" loading="lazy" width="1376" height="768" />
+            </div>
+            <div class="sc-body">
+              <span class="pill-tag">Relax Exterior</span>
+              <h3>Tinas calientes</h3>
+              <p>Agua caliente bajo las estrellas frente a los cerros. <strong>[COMPLETAR]</strong></p>
+              <button type="button" class="btn-service-toggle" data-add-service="Tinas calientes" aria-pressed="false">
+                + Sumar a mi consulta
+              </button>
+            </div>
+          </article>
+
+          <article class="split-service-capsule" data-reveal>
+            <div class="sc-img">
+              <img src="./stock-fotos/cama-cuarzo.jpg" alt="Cama de cuarzo tibio" loading="lazy" width="1376" height="768" />
+            </div>
+            <div class="sc-body">
+              <span class="pill-tag">Bienestar</span>
+              <h3>Camas de cuarzo</h3>
+              <p>Sesiones de descanso y renovación sobre cuarzo tibio. <strong>[COMPLETAR]</strong></p>
+              <button type="button" class="btn-service-toggle" data-add-service="Camas de cuarzo" aria-pressed="false">
+                + Sumar a mi consulta
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COMENTARIOS: TARJETA DESTACADA NAVY + 2 LATERALES -->
+    <section id="comentarios" class="section section-sage" aria-labelledby="comentarios-title">
+      <div class="container">
+        <div class="resort-head" data-reveal>
+          <span class="kicker">06 · Comentarios de Huéspedes</span>
+          <h2 id="comentarios-title">Estadías felices en Faldeos La Lajuela</h2>
+        </div>
+
+        <div class="bento-reviews" data-reveal>
+          <article class="review-box review-box--navy">
+            <div class="rb-top">
+              <span class="rb-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <span class="rb-tag">[TESTIMONIO DE EJEMPLO]</span>
+            </div>
+            <blockquote>
+              “Las cabañas son luminosas, impecables y súper cómodas. Tomar desayuno en la terraza viendo pasar los pavos reales y las alpacas fue maravilloso.”
+            </blockquote>
+            <footer>
+              <strong>Visita en pareja</strong> · Cabaña + Tina caliente
+            </footer>
+          </article>
+
+          <article class="review-box">
+            <div class="rb-top">
+              <span class="rb-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <span class="rb-tag">[TESTIMONIO DE EJEMPLO]</span>
+            </div>
+            <blockquote>
+              “Fuimos con nuestros hijos y amaron ver los ciervos libres y pasear en auto antiguo. Atención directa impecable.”
+            </blockquote>
+            <footer>
+              <strong>Familia visitante</strong> · Cabaña + Autos antiguos
+            </footer>
+          </article>
+
+          <article class="review-box">
+            <div class="rb-top">
+              <span class="rb-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <span class="rb-tag">[TESTIMONIO DE EJEMPLO]</span>
+            </div>
+            <blockquote>
+              “Paz total y camas muy ricas. La sesión de cama de cuarzo nos dejó como nuevos.”
+            </blockquote>
+            <footer>
+              <strong>Escapada de relax</strong> · Cabaña + Cama de cuarzo
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HISTORIA (SECCIÓN OPCIONAL: FÁCIL DE QUITAR) -->
+    <section id="historia" class="section" aria-labelledby="historia-title" data-optional-section>
+      <div class="container historia-arch-layout">
+        <figure class="historia-arch-img" data-reveal>
+          <img src="./stock-fotos/historia.jpg" alt="Vista soleada de Faldeos La Lajuela" loading="lazy" width="1376" height="768" />
+        </figure>
+
+        <div class="historia-arch-copy" data-reveal>
+          <span class="kicker">07 · Nuestra Historia (Sección Opcional)</span>
+          <h2 id="historia-title">El espíritu de Faldeos La Lajuela</h2>
+          <p>
+            <strong>[COMPLETAR: Historia de cómo nació este refugio de cabañas de Miguel Cabello en La Lajuela, integrando naturaleza, animales en libertad y hospitalidad de campo.]</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FORMULARIO DE CONTACTO PERSONALIZADO -->
+    <section id="contacto" class="section section-navy-desk" aria-labelledby="contacto-title">
+      <div class="container concierge-grid">
+        <div class="concierge-left" data-reveal>
+          <span class="kicker kicker-sun">08 · Reserva Directa por WhatsApp</span>
+          <h2 id="contacto-title">Consulta disponibilidad para tu viaje</h2>
+          <p class="concierge-sub">
+            Sin comisiones ni intermediarios. Completa tus datos y se abrirá WhatsApp con tu consulta lista.
+          </p>
+
+          <div class="wa-concierge-preview" aria-live="polite">
+            <div class="wcp-head">
+              <span class="wcp-dot"></span>
+              <span>Vista previa de tu mensaje de WhatsApp:</span>
+            </div>
+            <pre id="wa-preview-text">Hola Faldeos La Lajuela, quisiera consultar disponibilidad...</pre>
+          </div>
+        </div>
+
+        <div class="concierge-form-card" data-reveal>
+          <form id="form-contacto" class="resort-form" novalidate>
+            <div class="rf-field">
+              <label for="nombre">Nombre completo *</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ej. Matías Rojas"
+                autocomplete="name"
+                required
+                aria-describedby="error-nombre"
+              />
+              <span class="rf-error" id="error-nombre" role="alert"></span>
+            </div>
+
+            <div class="rf-row-3">
+              <div class="rf-field">
+                <label for="personas">Personas *</label>
+                <input
+                  type="number"
+                  id="personas"
+                  name="personas"
+                  min="1"
+                  max="20"
+                  placeholder="2"
+                  required
+                  aria-describedby="error-personas"
+                />
+                <span class="rf-error" id="error-personas" role="alert"></span>
+              </div>
+
+              <div class="rf-field">
+                <label for="llegada">Llegada *</label>
+                <input
+                  type="date"
+                  id="llegada"
+                  name="llegada"
+                  required
+                  aria-describedby="error-llegada"
+                />
+                <span class="rf-error" id="error-llegada" role="alert"></span>
+              </div>
+
+              <div class="rf-field">
+                <label for="salida">Salida *</label>
+                <input
+                  type="date"
+                  id="salida"
+                  name="salida"
+                  required
+                  aria-describedby="error-salida"
+                />
+                <span class="rf-error" id="error-salida" role="alert"></span>
+              </div>
+            </div>
+
+            <div id="stay-summary" class="stay-summary" aria-live="polite" hidden></div>
+
+            <div class="rf-field">
+              <span class="rf-label">Servicios adicionales (opcional)</span>
+              <div class="rf-chips" role="group" aria-label="Servicios adicionales">
+                <button type="button" class="chip-btn" data-service="Autos antiguos" aria-pressed="false">Autos antiguos</button>
+                <button type="button" class="chip-btn" data-service="Desayunos" aria-pressed="false">Desayunos</button>
+                <button type="button" class="chip-btn" data-service="Tinas calientes" aria-pressed="false">Tinas calientes</button>
+                <button type="button" class="chip-btn" data-service="Camas de cuarzo" aria-pressed="false">Camas de cuarzo</button>
+              </div>
+            </div>
+
+            <div class="rf-field">
+              <label for="mensaje">Mensaje adicional (opcional)</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="2"
+                placeholder="Dudas sobre cabañas, horarios o servicios..."
+                aria-describedby="error-mensaje"
+              ></textarea>
+              <span class="rf-error" id="error-mensaje" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-coral btn-block btn-lg">
+              Enviar consulta por WhatsApp
+            </button>
+
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-col">
+        <a href="#inicio" class="brand footer-brand">
+          <span class="sun-emblem" aria-hidden="true">☀</span>
+          <span class="brand-titles">
+            <strong>Faldeos La Lajuela</strong>
+            <small>Cabañas &amp; Naturaleza Viva</small>
+          </span>
+        </a>
+        <p>Descanso familiar y en pareja en cabañas equipadas · La Lajuela, Chile.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navegación pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#cabanas">Cabañas</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#porque">Por qué elegirnos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#comentarios">Comentarios</a>
+        <a href="#historia">Historia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="footer-cta">
+        <a href="https://wa.me/56900000000" data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-coral">
+          WhatsApp Directo
+        </a>
+        <a
+          href="https://www.instagram.com/faldeos.lalajuela?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ig-link"
+        >
+          Instagram @faldeos.lalajuela ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Faldeos La Lajuela</span>
+      <span>Sitio oficial de reservas directas</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">✕ Cerrar</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Vista ampliada" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
