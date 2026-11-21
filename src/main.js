@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { REVIEWS_DATA } from './reviews-data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,7 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
  * incluyendo código de país 569...). Se actualizará en toda la página.
  * ============================================================================
  */
-const WHATSAPP_NUMBER = "56900000000";
+const WHATSAPP_NUMBER = '56988077451';
+const WHATSAPP_SECONDARY_NUMBER = '56991938181';
+const CONTACT_EMAIL = 'miguel.nautika@gmail.com';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,21 +43,43 @@ function calcNights(llegada, salida) {
   return diff > 0 ? diff : 0;
 }
 
-function buildWhatsAppUrl(text) {
-  const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, '');
+function buildWhatsAppUrl(text, number = WHATSAPP_NUMBER) {
+  const cleanNumber = String(number).replace(/\D/g, '');
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
 }
 
+function buildMailtoUrl(subject, body = '') {
+  const params = new URLSearchParams({ subject });
+  if (body) {
+    params.set('body', body);
+  }
+  return `mailto:${CONTACT_EMAIL}?${params.toString().replace(/\+/g, '%20')}`;
+}
+
 /* --------------------------------------------------------------------------
-   1. ENLACES DIRECTOS DE WHATSAPP Y AÑO ACTUAL
+   1. ENLACES DIRECTOS DE WHATSAPP, CORREO Y AÑO ACTUAL
    -------------------------------------------------------------------------- */
 function initDirectWhatsAppLinks() {
   const defaultMsg =
     'Hola Faldeos La Lajuela, quisiera consultar disponibilidad y tarifas de las cabañas para una estadía.';
-  const url = buildWhatsAppUrl(defaultMsg);
+  const primaryUrl = buildWhatsAppUrl(defaultMsg, WHATSAPP_NUMBER);
+  const secondaryUrl = buildWhatsAppUrl(defaultMsg, WHATSAPP_SECONDARY_NUMBER);
 
   document.querySelectorAll('[data-whatsapp]').forEach((link) => {
-    link.setAttribute('href', url);
+    link.setAttribute('href', primaryUrl);
+  });
+
+  document.querySelectorAll('[data-whatsapp-secondary]').forEach((link) => {
+    link.setAttribute('href', secondaryUrl);
+  });
+
+  document.querySelectorAll('[data-email-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.location.href = buildMailtoUrl(
+        'Consulta de disponibilidad · Cabañas Faldeos de La Lajuela',
+        defaultMsg
+      );
+    });
   });
 
   const yearEl = document.getElementById('year');
@@ -78,6 +103,22 @@ function initNavigation() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+
+  // Evita que #inicio quede recortado bajo el header sticky al hacer clic o recargar
+  if (window.location.hash === '#inicio') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('a[href="#inicio"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  });
 
   if (!toggleBtn || !menu) return;
 
@@ -136,50 +177,112 @@ function initGallery() {
         const show = target === 'all' || target === groupName;
         group.hidden = !show;
 
-        if (show && !prefersReducedMotion) {
-          const items = group.querySelectorAll('figure, .gallery-card, .gallery-item, .photo-tile');
-          gsap.fromTo(
-            items,
-            { opacity: 0, y: 18, scale: 0.97 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.42,
-              stagger: 0.06,
-              ease: 'power3.out',
-              clearProps: 'transform'
-            }
-          );
+        if (show) {
+          group.style.opacity = '1';
+          if (!prefersReducedMotion) {
+            const items = group.querySelectorAll('figure, .gallery-card, .gallery-item, .photo-tile');
+            gsap.fromTo(
+              items,
+              { opacity: 0, y: 18, scale: 0.97 },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.42,
+                stagger: 0.06,
+                ease: 'power3.out',
+                clearProps: 'transform'
+              }
+            );
+          }
         }
       });
-
-      ScrollTrigger.refresh();
     });
   });
 
-  // Lightbox
+  // Slideshow automático cada 2 segundos en tarjetas multi-foto
+  document.querySelectorAll('[data-slideshow]').forEach((box) => {
+    const imgs = box.querySelectorAll('img');
+    const dots = box.querySelectorAll('.slideshow-dot');
+    if (imgs.length < 2) return;
+
+    const intervalMs = Number(box.getAttribute('data-slideshow')) || 2000;
+    let idx = 0;
+
+    const showSlide = (nextIdx) => {
+      idx = (nextIdx + imgs.length) % imgs.length;
+      imgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
+    };
+
+    let timer = setInterval(() => showSlide(idx + 1), intervalMs);
+    box.addEventListener('mouseenter', () => clearInterval(timer));
+    box.addEventListener('mouseleave', () => {
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(idx + 1), intervalMs);
+    });
+  });
+
+  // Lightbox (soporta 1 foto o galería multi-foto)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  const lightboxDots = document.getElementById('lightbox-dots');
 
   if (!lightbox || !lightboxImg) return;
 
-  const openLightbox = (src, alt, captionText) => {
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || 'Fotografía de Faldeos La Lajuela';
-    if (lightboxCaption) lightboxCaption.textContent = captionText || alt || '';
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
+  let currentSlides = [];
+  let currentIndex = 0;
+
+  const renderLightboxSlide = (index) => {
+    if (!currentSlides.length) return;
+    currentIndex = (index + currentSlides.length) % currentSlides.length;
+    const slide = currentSlides[currentIndex];
+    lightboxImg.src = slide.src;
+    lightboxImg.alt = slide.alt || 'Fotografía de Faldeos de La Lajuela';
+    if (lightboxCaption) lightboxCaption.textContent = slide.caption || slide.alt || '';
+
+    if (lightboxDots) {
+      lightboxDots.querySelectorAll('button').forEach((d, i) => {
+        d.classList.toggle('is-active', i === currentIndex);
+      });
+    }
 
     if (!prefersReducedMotion) {
       gsap.fromTo(
         lightboxImg,
-        { opacity: 0, scale: 0.92 },
-        { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }
+        { opacity: 0.4, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.out' }
       );
     }
+  };
+
+  const openLightboxGallery = (slides, startIndex = 0) => {
+    currentSlides = slides;
+    const isMulti = slides.length > 1;
+    if (lightboxPrev) lightboxPrev.hidden = !isMulti;
+    if (lightboxNext) lightboxNext.hidden = !isMulti;
+    if (lightboxDots) {
+      lightboxDots.hidden = !isMulti;
+      lightboxDots.innerHTML = isMulti
+        ? slides
+            .map(
+              (s, i) =>
+                `<button type="button" class="lightbox-dot" aria-label="Ver foto ${i + 1}: ${s.caption || ''}"></button>`
+            )
+            .join('')
+        : '';
+      lightboxDots.querySelectorAll('button').forEach((dot, i) => {
+        dot.addEventListener('click', () => renderLightboxSlide(i));
+      });
+    }
+
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderLightboxSlide(startIndex);
     if (lightboxClose) lightboxClose.focus();
   };
 
@@ -188,15 +291,41 @@ function initGallery() {
     document.body.style.overflow = '';
   };
 
+  document.querySelectorAll('[data-lightbox-gallery]').forEach((item) => {
+    const trigger = () => {
+      const srcs = (item.getAttribute('data-lightbox-gallery') || '').split('|').filter(Boolean);
+      const caps = (item.getAttribute('data-lightbox-captions') || '').split('|');
+      const slides = srcs.map((src, i) => ({
+        src,
+        alt: caps[i] || 'Fotografía de cabaña',
+        caption: caps[i] || ''
+      }));
+      if (slides.length) openLightboxGallery(slides, 0);
+    };
+
+    item.addEventListener('click', trigger);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger();
+      }
+    });
+  });
+
   document.querySelectorAll('[data-lightbox-src]').forEach((item) => {
     const trigger = () => {
       const src = item.getAttribute('data-lightbox-src');
       const img = item.querySelector('img');
       const cap = item.querySelector('figcaption');
-      openLightbox(
-        src,
-        img ? img.alt : '',
-        cap ? cap.textContent.replace(/\s+/g, ' ').trim() : ''
+      openLightboxGallery(
+        [
+          {
+            src,
+            alt: img ? img.alt : '',
+            caption: cap ? cap.textContent.replace(/\s+/g, ' ').trim() : ''
+          }
+        ],
+        0
       );
     };
 
@@ -209,17 +338,26 @@ function initGallery() {
     });
   });
 
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => renderLightboxSlide(currentIndex - 1));
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => renderLightboxSlide(currentIndex + 1));
+  }
   if (lightboxClose) {
     lightboxClose.addEventListener('click', closeLightbox);
   }
 
   lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+    if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) closeLightbox();
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lightbox.hidden) {
-      closeLightbox();
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (currentSlides.length > 1) {
+      if (e.key === 'ArrowLeft') renderLightboxSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') renderLightboxSlide(currentIndex + 1);
     }
   });
 }
@@ -444,8 +582,7 @@ function initBookingSystem() {
       });
     });
 
-    formContacto.addEventListener('submit', (e) => {
-      e.preventDefault();
+    function validateContactForm() {
       let isValid = true;
 
       const nombre = inputNombre ? inputNombre.value.trim() : '';
@@ -482,17 +619,42 @@ function initBookingSystem() {
         }
         const firstInvalid = formContacto.querySelector('.is-invalid');
         if (firstInvalid) firstInvalid.focus();
-        return;
       }
 
+      return isValid;
+    }
+
+    formContacto.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateContactForm()) return;
+
       const fullMsg = buildFullReservationMessage();
-      const waUrl = buildWhatsAppUrl(fullMsg);
+      const waUrl = buildWhatsAppUrl(fullMsg, WHATSAPP_NUMBER);
       if (formStatus) {
         formStatus.innerHTML = `¡Listo! Abriendo WhatsApp... <a class="wa-fallback" href="${waUrl}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp directo</a>`;
       }
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
+
+    const btnSendEmail = document.getElementById('btn-send-email');
+    if (btnSendEmail) {
+      btnSendEmail.addEventListener('click', () => {
+        if (!validateContactForm()) return;
+
+        const fullMsg = buildFullReservationMessage();
+        const mailtoUrl = buildMailtoUrl(
+          'Solicitud de reserva · Cabañas Faldeos de La Lajuela',
+          fullMsg
+        );
+        if (formStatus) {
+          formStatus.textContent =
+            '¡Listo! Abriendo tu aplicación de correo para enviar la solicitud.';
+        }
+
+        window.location.href = mailtoUrl;
+      });
+    }
   }
 
   updateLiveSummaryAndPreview();
@@ -640,6 +802,18 @@ function initGSAPAnimations() {
       stagger: 0.3
     });
   }
+
+  // 5. Animated scroll-cue arrow in Hero
+  const scrollCueArrow = document.querySelector('.scroll-cue-arrow');
+  if (scrollCueArrow) {
+    gsap.to(scrollCueArrow, {
+      y: 6,
+      duration: 1.05,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+  }
 }
 
 function initStaticStockFotosFallback() {
@@ -657,11 +831,76 @@ function initStaticStockFotosFallback() {
   });
 }
 
+function initReviewsModal() {
+  const modal = document.getElementById('reviews-modal');
+  const listEl = document.getElementById('reviews-modal-list');
+  const closeBtn = document.getElementById('reviews-modal-close');
+  const triggers = document.querySelectorAll('[data-open-reviews]');
+
+  if (!modal || !listEl || !triggers.length) return;
+
+  const escHtml = (str) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  listEl.innerHTML = REVIEWS_DATA.map((r) => {
+    const titleHtml = r.title ? `<h3 class="rm-title">${escHtml(r.title)}</h3>` : '';
+    const posHtml = r.positive ? `<p class="rm-text">${escHtml(r.positive)}</p>` : '';
+    return `
+      <article class="rm-card">
+        <div class="rm-card-top">
+          <div>
+            <strong>${escHtml(r.name)}</strong>
+            <span>${escHtml(r.country)} · ${escHtml(r.guestType)} · ${escHtml(r.nights)}</span>
+          </div>
+          <span class="rm-score">${escHtml(r.rating)} / 10</span>
+        </div>
+        ${titleHtml}
+        ${posHtml}
+        <div class="rm-date">${escHtml(r.date)}</div>
+      </article>
+    `;
+  }).join('');
+
+  let lastFocus = null;
+
+  const openModal = () => {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (!prefersReducedMotion) {
+      const dialog = modal.querySelector('.reviews-modal-dialog');
+      if (dialog) {
+        gsap.fromTo(dialog, { opacity: 0, y: 20, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power3.out' });
+      }
+    }
+    if (closeBtn) closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  };
+
+  triggers.forEach((btn) => btn.addEventListener('click', openModal));
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+}
+
 function boot() {
   initStaticStockFotosFallback();
   initDirectWhatsAppLinks();
   initNavigation();
   initGallery();
+  initReviewsModal();
   initBookingSystem();
   initGSAPAnimations();
 }

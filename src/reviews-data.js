@@ -1,0 +1,222 @@
+export const REVIEWS_DATA = [
+  {
+    "name": "Augusto",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Familia",
+    "date": "Octubre 2026",
+    "title": "",
+    "positive": "Muy buena experiencia. Genial la interacción con los animales. Hermosos países. Excelentes los anfitriones muy amables.",
+    "negative": ""
+  },
+  {
+    "name": "Leonardo",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "1 noche",
+    "guestType": "Grupo",
+    "date": "Octubre 2026",
+    "title": "Una gratisima experiencia",
+    "positive": "El lugar es hermoso, los anfitriones espectaculares y la estancia con muchas sorpresas, animales, autos antiguos, desayuno de primera \nTotalmente recomendable",
+    "negative": ""
+  },
+  {
+    "name": "Jorge",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Septiembre 2026",
+    "title": "",
+    "positive": "Los animalitos  y la atencion de los dueños.\nEl lugar es maravilloso",
+    "negative": ""
+  },
+  {
+    "name": "Toneatti",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Pareja",
+    "date": "Junio 2026",
+    "title": "Maravillosa experiencia en la naturaleza",
+    "positive": "Lo que más nos gustó fue la tranquilidad del lugar, las instalaciones, la fauna y sobre todo, la atención de los propietarios, hicieron que la experiencia fuese excepcional. El desayuno campesino exquisito. 100% recomendada.",
+    "negative": ""
+  },
+  {
+    "name": "Javiera",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "3 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Junio 2026",
+    "title": "Maravilloso",
+    "positive": "La verdad todo estuvo estupendo en nuestra estadia. Alojamiento, espacios y anfitriones. Miguel e Isabel son unos muy buenos anfitriones, nos hicieron sentir en casa. Como punto a destacar, las camas son extremadamente comodas, descansamos estupendamente.",
+    "negative": "Sin comentarios negativos. Todo estuvo genial."
+  },
+  {
+    "name": "Rodrigo",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Junio 2026",
+    "title": "INCREIBLEMENTE DIFERENTE",
+    "positive": "Todo \nEl Lugar increíble,  los animales y aves maravillosos,  el Hot Tub , ls cabañas , el desayuno , pero sobretodo Miguel e Isa , un lujo de anfitriones !!!\nGracias por un finde Maravilloso!!",
+    "negative": "Nada"
+  },
+  {
+    "name": "Francisca",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "5 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Junio 2026",
+    "title": "Excelente",
+    "positive": "Nos encantó el entorno y sobretodo la atención de Isabel y Miguel siempre atentos a todo.\nMi bebé lo disfruto al máximo",
+    "negative": "La verdad que nada"
+  },
+  {
+    "name": "Soraya",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "1 noche",
+    "guestType": "Familia",
+    "date": "Junio 2026",
+    "title": "Un sitio tranquilo e íntimo dónde relajarse",
+    "positive": "La tranquilidad, la intimidad de la cabaña y el entorno.",
+    "negative": "Nada."
+  },
+  {
+    "name": "Felipe",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "1 noche",
+    "guestType": "Persona que viaja sola",
+    "date": "Junio 2026",
+    "title": "Excelente experiencia",
+    "positive": "Atencion personalizada",
+    "negative": "Todo bien"
+  },
+  {
+    "name": "Claudio",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Mayo 2026",
+    "title": "Excelente.",
+    "positive": "Las cabañas y el lugar son muy bonitos. La atención personalizada de los dueños es muy buena y desde el momento de la reserva misma.",
+    "negative": "A modo de sugerencia, sería bueno contar con opciones de almuerzo y cena."
+  },
+  {
+    "name": "Blanco",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Mayo 2026",
+    "title": "excelente experiencia!",
+    "positive": "Tuvimos una experiencia espectacular. Las cabañas estaban impecables, súper limpias y cuidadas en cada detalle. El lugar es realmente hermoso, ideal para descansar y desconectarse.\n\nPero sin dudas lo más destacable fue la atención de los dueños: increíblemente amables, atentos y cariñosos desde el primer momento. Siempre presentes para ayudar en lo que necesitáramos, haciendo que la estadía se sintiera todavía más especial. Se nota muchísimo que hacen esto con amor y dedicación, y eso marca una gran diferencia.\n\nNos fuimos felices y con ganas de volver. Súper recomendado.",
+    "negative": ""
+  },
+  {
+    "name": "Valentina",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Mayo 2026",
+    "title": "",
+    "positive": "La recepción de los dueños y el entorno muy lindo",
+    "negative": ""
+  },
+  {
+    "name": "Pilar",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "1 noche",
+    "guestType": "Persona que viaja sola",
+    "date": "Mayo 2026",
+    "title": "",
+    "positive": "Los anfitriones nos acogieron como en su casa,  estoy muy agradecida de su hospitalidad. El lugar es hermoso, y agradezco mucho la calefacción",
+    "negative": ""
+  },
+  {
+    "name": "Luis",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Persona que viaja sola",
+    "date": "Abril 2026",
+    "title": "",
+    "positive": "El trato y cercanía de los propietarios, Miguel e Isabel, es muy especial, son capaces de crear una atmósfera de complicidad que unido al maravilloso entorno permite disfrutar de la estadía de una forma diferente",
+    "negative": "Todo me gusto"
+  },
+  {
+    "name": "Aguirre",
+    "country": "Argentina",
+    "rating": 10,
+    "nights": "3 noches",
+    "guestType": "Familia",
+    "date": "Abril 2026",
+    "title": "",
+    "positive": "Un lugar maravilloso. Atendido calidamente y con dedicación por sus dueños! Nos sentimientos como en casa. Todo super limpio, equipado y una cama comodisima. Recomendamos este lugar. No se lo pierdan!",
+    "negative": "Nada."
+  },
+  {
+    "name": "Roberto",
+    "country": "Chile",
+    "rating": 9,
+    "nights": "4 noches",
+    "guestType": "Familia",
+    "date": "Marzo 2026",
+    "title": "",
+    "positive": "Tranquilo",
+    "negative": "Mi cabaña no tenia hot tap me quede con las ganas de bañarme en la noche con un vinito\nEstube 4  dias y nunca nos hicieron aseo ni tampoco la cama"
+  },
+  {
+    "name": "Antonella",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Familia",
+    "date": "Marzo 2026",
+    "title": "",
+    "positive": "Muy buena atención de sus dueños, muy amable don Miguel y Sra, preocupados, atentos, desayuno exquisito! Todo impecable",
+    "negative": ""
+  },
+  {
+    "name": "Cristina",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Familia",
+    "date": "Marzo 2026",
+    "title": "",
+    "positive": "La amabilidad de sus dueños, rico el desayuno, todo bien limpio y acogedor",
+    "negative": ""
+  },
+  {
+    "name": "Roxxyrivera",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "2 noches",
+    "guestType": "Familia",
+    "date": "Marzo 2026",
+    "title": "Un refugio mágico para el alma en Santa Cruz",
+    "positive": "Nuestra estancia en Faldeos de Lajuela fue una experiencia simplemente inolvidable. Viajé con mi madre y no pudimos haber elegido un lugar mejor para desconectar del ruido y volver a lo esencial.\n\nLo primero que te cautiva es el entorno; la belleza natural del lugar es sobrecogedora. Se nota de inmediato el esmero y el amor con que Miguel e Isa han construido este espacio. Han logrado crear un verdadero refugio donde la comodidad no le resta ni un ápice de autenticidad a la experiencia de campo. Cada detalle está pensado para que te sientas en casa mientras te rodeas de naturaleza pura.  La cercanía con sus animales y con el entorno en general suman muchísimo a esta visita.\n\nSi están buscando un lugar en Santa Cruz para reconectar, descansar de verdad y ser recibidos con una hospitalidad genuina, no lo duden. Es una joya que vale la pena conocer. ¡Nosotras nos fuimos con el corazón lleno!",
+    "negative": "Todo nos gustó, volveríamos sin dudarlo"
+  },
+  {
+    "name": "Sergio",
+    "country": "Chile",
+    "rating": 10,
+    "nights": "3 noches",
+    "guestType": "Familia",
+    "date": "Febrero 2026",
+    "title": "",
+    "positive": "Lugar tranquilo y acogedor, desayuno maravilloso, los anfitriones muy cariñosos te brindan todas las comodidades y se esfuerzan en mantenerte cómodo todo el tiempo.",
+    "negative": "Pocos días para seguir disfrutando."
+  }
+];
