@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REVIEWS_DATA } from './reviews-data.js';
+import { initLanguageSwitcher, getLangStrings, translateServiceName } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,25 +61,27 @@ function buildMailtoUrl(subject, body = '') {
    1. ENLACES DIRECTOS DE WHATSAPP, CORREO Y AÑO ACTUAL
    -------------------------------------------------------------------------- */
 function initDirectWhatsAppLinks() {
-  const defaultMsg =
-    'Hola Faldeos La Lajuela, quisiera consultar disponibilidad y tarifas de las cabañas para una estadía.';
-  const primaryUrl = buildWhatsAppUrl(defaultMsg, WHATSAPP_NUMBER);
-  const secondaryUrl = buildWhatsAppUrl(defaultMsg, WHATSAPP_SECONDARY_NUMBER);
+  const syncContactLinks = () => {
+    const s = getLangStrings();
+    const primaryUrl = buildWhatsAppUrl(s.defaultMsg, WHATSAPP_NUMBER);
+    const secondaryUrl = buildWhatsAppUrl(s.defaultMsg, WHATSAPP_SECONDARY_NUMBER);
 
-  document.querySelectorAll('[data-whatsapp]').forEach((link) => {
-    link.setAttribute('href', primaryUrl);
-  });
+    document.querySelectorAll('[data-whatsapp]').forEach((link) => {
+      link.setAttribute('href', primaryUrl);
+    });
 
-  document.querySelectorAll('[data-whatsapp-secondary]').forEach((link) => {
-    link.setAttribute('href', secondaryUrl);
-  });
+    document.querySelectorAll('[data-whatsapp-secondary]').forEach((link) => {
+      link.setAttribute('href', secondaryUrl);
+    });
+  };
+
+  syncContactLinks();
+  window.addEventListener('faldeos:langchange', syncContactLinks);
 
   document.querySelectorAll('[data-email-trigger]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      window.location.href = buildMailtoUrl(
-        'Consulta de disponibilidad · Cabañas Faldeos de La Lajuela',
-        defaultMsg
-      );
+      const s = getLangStrings();
+      window.location.href = buildMailtoUrl(s.emailSubjectInquiry, s.defaultMsg);
     });
   });
 
@@ -405,9 +408,10 @@ function initBookingSystem() {
     serviceToggleBtns.forEach((btn) => {
       const s = btn.getAttribute('data-add-service');
       const active = selectedServices.has(s);
+      const t = getLangStrings();
       btn.classList.toggle('is-added', active);
       btn.setAttribute('aria-pressed', String(active));
-      btn.textContent = active ? '✓ Sumado a tu consulta' : '+ Sumar a mi consulta';
+      btn.textContent = active ? t.serviceAdded : t.serviceAdd;
       if (s === changedService && !prefersReducedMotion) {
         gsap.fromTo(btn, { scale: 1.05 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       }
@@ -437,53 +441,58 @@ function initBookingSystem() {
   });
 
   function buildFullReservationMessage() {
+    const t = getLangStrings();
     const nombre = inputNombre ? inputNombre.value.trim() : '';
     const personas = inputPersonas ? inputPersonas.value.trim() : '';
     const llegada = inputLlegada ? inputLlegada.value : '';
     const salida = inputSalida ? inputSalida.value : '';
     const mensaje = inputMensaje ? inputMensaje.value.trim() : '';
     const noches = calcNights(llegada, salida);
-    const serviciosArr = Array.from(selectedServices);
+    const serviciosArr = Array.from(selectedServices).map((s) => translateServiceName(s));
 
     const lines = [
-      'Hola Faldeos La Lajuela, quiero consultar disponibilidad para reservar una cabaña:',
+      t.msgIntro,
       '',
-      `• *Nombre:* ${nombre || '[Por completar]'}`,
-      `• *Cantidad de personas:* ${personas || '[Por completar]'}`,
-      `• *Fecha de llegada:* ${llegada ? formatDateCL(llegada) : '[Por completar]'}`,
-      `• *Fecha de salida:* ${salida ? formatDateCL(salida) : '[Por completar]'}`
+      `• *${t.msgName}:* ${nombre || t.msgPending}`,
+      `• *${t.msgGuests}:* ${personas || t.msgPending}`,
+      `• *${t.msgArrival}:* ${llegada ? formatDateCL(llegada) : t.msgPending}`,
+      `• *${t.msgDeparture}:* ${salida ? formatDateCL(salida) : t.msgPending}`
     ];
 
     if (noches > 0) {
+      const unit = noches === 1 ? t.nightSingular : t.nightPlural;
       lines.push(
-        `• *Estadía estimada:* Del ${formatDateCL(llegada)} al ${formatDateCL(salida)} (${noches} ${
-          noches === 1 ? 'noche' : 'noches'
-        })`
+        `• *${t.msgStay}:* ${t.stayLine({ from: formatDateCL(llegada), to: formatDateCL(salida), nights: noches, unit })}`
       );
     }
 
     if (serviciosArr.length > 0) {
-      lines.push(`• *Servicios adicionales de interés:* ${serviciosArr.join(', ')}`);
+      lines.push(`• *${t.msgServices}:* ${serviciosArr.join(', ')}`);
     }
 
     if (mensaje) {
-      lines.push(`• *Consulta adicional:* ${mensaje}`);
+      lines.push(`• *${t.msgExtra}:* ${mensaje}`);
     }
 
-    lines.push('', 'Quedo atento(a) a la disponibilidad y tarifas directas. ¡Muchas gracias!');
+    lines.push('', t.msgOutro);
     return lines.join('\n');
   }
 
   function updateLiveSummaryAndPreview() {
+    const t = getLangStrings();
     if (staySummary && inputLlegada && inputSalida) {
       const l = inputLlegada.value;
       const s = inputSalida.value;
       const noches = calcNights(l, s);
       if (noches > 0) {
         staySummary.hidden = false;
-        staySummary.textContent = `Estadía estimada: ${noches} ${
-          noches === 1 ? 'noche' : 'noches'
-        } · Del ${formatDateCL(l)} al ${formatDateCL(s)}`;
+        const unit = noches === 1 ? t.nightSingular : t.nightPlural;
+        staySummary.textContent = t.staySummary({
+          nights: noches,
+          unit,
+          from: formatDateCL(l),
+          to: formatDateCL(s)
+        });
       } else {
         staySummary.hidden = true;
         staySummary.textContent = '';
@@ -524,39 +533,41 @@ function initBookingSystem() {
   if (formHero) {
     formHero.addEventListener('submit', (e) => {
       e.preventDefault();
+      const t = getLangStrings();
       const llegadaVal = heroLlegada ? heroLlegada.value : '';
       const nochesVal = heroNoches ? Number(heroNoches.value) || 1 : 2;
       const personasVal = heroPersonas ? Number(heroPersonas.value) || 2 : 2;
 
       if (!llegadaVal) {
         if (heroStatus) {
-          heroStatus.textContent = 'Por favor selecciona tu fecha estimada de llegada para consultar.';
+          heroStatus.textContent = t.heroMissingDate;
         }
         if (heroLlegada) heroLlegada.focus();
         return;
       }
 
-      if ( nochesVal < 1 ) {
+      if (nochesVal < 1) {
         if (heroStatus) {
-          heroStatus.textContent = 'Indica al menos 1 noche de estadía.';
+          heroStatus.textContent = t.heroMissingDate;
         }
         return;
       }
 
       const salidaISO = addDaysISO(llegadaVal, nochesVal);
+      const unit = nochesVal === 1 ? t.nightSingular : t.nightPlural;
       const quickLines = [
-        'Hola Faldeos La Lajuela, quisiera consultar disponibilidad de cabaña:',
+        t.quickIntro,
         '',
-        `• *Fecha de llegada:* ${formatDateCL(llegadaVal)}`,
-        `• *Estadía:* ${nochesVal} ${nochesVal === 1 ? 'noche' : 'noches'} (salida estimada ${formatDateCL(salidaISO)})`,
-        `• *Cantidad de personas:* ${personasVal}`,
+        `• *${t.quickArrival}:* ${formatDateCL(llegadaVal)}`,
+        `• *${t.quickStay}:* ${nochesVal} ${unit} (${t.quickDeparture} ${formatDateCL(salidaISO)})`,
+        `• *${t.quickGuests}:* ${personasVal}`,
         '',
-        '¿Tienen disponibilidad y tarifa directa para esas fechas?'
+        t.quickOutro
       ];
 
       const waUrl = buildWhatsAppUrl(quickLines.join('\n'));
       if (heroStatus) {
-        heroStatus.innerHTML = `Redirigiendo a WhatsApp... <a class="wa-fallback" href="${waUrl}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp manualmente</a>`;
+        heroStatus.innerHTML = `${t.heroRedirect} <a class="wa-fallback" href="${waUrl}" target="_blank" rel="noopener noreferrer">${t.heroFallback}</a>`;
       }
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -583,6 +594,7 @@ function initBookingSystem() {
     });
 
     function validateContactForm() {
+      const t = getLangStrings();
       let isValid = true;
 
       const nombre = inputNombre ? inputNombre.value.trim() : '';
@@ -591,31 +603,31 @@ function initBookingSystem() {
       const salida = inputSalida ? inputSalida.value : '';
 
       if (!nombre || nombre.length < 2) {
-        setFieldError(inputNombre, 'error-nombre', 'Ingresa tu nombre completo.');
+        setFieldError(inputNombre, 'error-nombre', t.errName);
         isValid = false;
       }
 
       if (!personas || personas < 1 || personas > 30) {
-        setFieldError(inputPersonas, 'error-personas', 'Ingresa una cantidad válida de huéspedes (mínimo 1).');
+        setFieldError(inputPersonas, 'error-personas', t.errGuests);
         isValid = false;
       }
 
       if (!llegada) {
-        setFieldError(inputLlegada, 'error-llegada', 'Selecciona la fecha estimada de llegada.');
+        setFieldError(inputLlegada, 'error-llegada', t.errArrival);
         isValid = false;
       }
 
       if (!salida) {
-        setFieldError(inputSalida, 'error-salida', 'Selecciona la fecha estimada de salida.');
+        setFieldError(inputSalida, 'error-salida', t.errDeparture);
         isValid = false;
       } else if (llegada && salida <= llegada) {
-        setFieldError(inputSalida, 'error-salida', 'La fecha de salida debe ser posterior a la fecha de llegada.');
+        setFieldError(inputSalida, 'error-salida', t.errDepartureOrder);
         isValid = false;
       }
 
       if (!isValid) {
         if (formStatus) {
-          formStatus.textContent = 'Por favor revisa los campos destacados antes de enviar.';
+          formStatus.textContent = t.errForm;
         }
         const firstInvalid = formContacto.querySelector('.is-invalid');
         if (firstInvalid) firstInvalid.focus();
@@ -628,10 +640,11 @@ function initBookingSystem() {
       e.preventDefault();
       if (!validateContactForm()) return;
 
+      const t = getLangStrings();
       const fullMsg = buildFullReservationMessage();
       const waUrl = buildWhatsAppUrl(fullMsg, WHATSAPP_NUMBER);
       if (formStatus) {
-        formStatus.innerHTML = `¡Listo! Abriendo WhatsApp... <a class="wa-fallback" href="${waUrl}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp directo</a>`;
+        formStatus.innerHTML = `${t.statusWa} <a class="wa-fallback" href="${waUrl}" target="_blank" rel="noopener noreferrer">${t.statusWaFallback}</a>`;
       }
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -642,14 +655,11 @@ function initBookingSystem() {
       btnSendEmail.addEventListener('click', () => {
         if (!validateContactForm()) return;
 
+        const t = getLangStrings();
         const fullMsg = buildFullReservationMessage();
-        const mailtoUrl = buildMailtoUrl(
-          'Solicitud de reserva · Cabañas Faldeos de La Lajuela',
-          fullMsg
-        );
+        const mailtoUrl = buildMailtoUrl(t.emailSubjectBooking, fullMsg);
         if (formStatus) {
-          formStatus.textContent =
-            '¡Listo! Abriendo tu aplicación de correo para enviar la solicitud.';
+          formStatus.textContent = t.statusEmail;
         }
 
         window.location.href = mailtoUrl;
@@ -658,6 +668,9 @@ function initBookingSystem() {
   }
 
   updateLiveSummaryAndPreview();
+  window.addEventListener('faldeos:langchange', () => {
+    syncServicesUI();
+  });
 }
 
 function setFieldError(inputEl, errorId, message) {
@@ -896,6 +909,7 @@ function initReviewsModal() {
 }
 
 function boot() {
+  initLanguageSwitcher();
   initStaticStockFotosFallback();
   initDirectWhatsAppLinks();
   initNavigation();
