@@ -48,9 +48,13 @@ export default defineConfig({
   },
   server: {
     open: false,
+    allowedHosts: ['dkzjy-181-46-165-69.free.pinggy.net'],
     fs: {
       allow: ['..'],
     },
+  },
+  preview: {
+    allowedHosts: ['dkzjy-181-46-165-69.free.pinggy.net'],
   },
   build: {
     outDir: 'dist',

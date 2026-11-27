@@ -1,41 +1,29 @@
-# Faldeos La Lajuela · Propuesta «Aire de Valle»
+# Cabañas Boutique Faldeos La Lajuela
 
-Landing page de una sola página (HTML5 + CSS3 + JavaScript vanilla, Vite como herramienta de desarrollo y compilación, animaciones con Anime.js).
+Landing page oficial de **Cabañas Boutique Faldeos La Lajuela** (*Santa Cruz · Valle de Colchagua · Chile*), construida con HTML5, CSS3, JavaScript modular y Vite.
 
-Estética luminosa y hospitalaria pensada para escapadas en familia, pareja o grupo: cabecera flotante en cápsula, apertura panorámica, postales 2×2 de la fauna en libertad, tarjetas de servicios con iconos vectoriales finos y guía en tres pasos para concretar la reserva por WhatsApp. Tipografías: `Bricolage Grotesque` (títulos) + `DM Sans` (texto).
+## Características principales
 
-## Ejecutar
+- **Multi-idioma (`ES` / `EN` / `PT`)**: selector con banderas en la barra superior (`src/i18n.js`) que traduce interfaz, formularios, galería, experiencias y mensajes de reserva.
+- **Reserva directa sin comisiones**: barra rápida en el hero y formulario completo (`#form-contacto`) con cálculo automático de noches, vista previa en vivo y envío directo por WhatsApp (`+56988077451`) o correo electrónico.
+- **Galerías y experiencias interactivas**: carruseles automáticos cada 2 segundos pausados fuera de pantalla con `IntersectionObserver`, filtros por categoría y visor lightbox con navegación.
+- **Reseñas verificadas**: tarjetas destacadas y modal con las 20 reseñas completas (`src/reviews-data.js`).
+- **Optimizado para móvil, tablet (iPad) y escritorio**: encabezado flotante tipo Liquid Glass, carga diferida de imágenes (`decoding="async"`), `content-visibility: auto` y animaciones por compositor sin dependencias externas bloqueantes.
+
+## Comandos
 
 ```bash
 npm install
-npm run dev      # servidor de desarrollo
-npm run build    # genera /dist
-npm run preview  # previsualiza el build
+npm run dev      # servidor de desarrollo Vite
+npm run build    # genera el build de producción en dist/
+npm run preview  # previsualiza el build de producción
 ```
 
-## Cambiar el número de WhatsApp
+## Estructura principal
 
-Abre `src/main.js` y edita **una sola constante** al inicio del archivo:
-
-```js
-const WHATSAPP_NUMBER = "56900000000"; // [COMPLETAR]
-```
-
-Formato internacional, solo dígitos (ej. `56912345678`). Se usa tanto en el formulario de contacto como en el botón de WhatsApp del footer.
-
-## Reemplazar imágenes
-
-Los archivos en `assets/*.svg` son marcadores de posición con proporción definida. Sube tus fotos reales a `assets/` y actualiza el atributo `src` en `index.html` (manteniendo `width`/`height` acordes a la foto real y ajustando el `alt`). Para usar un video de fondo en el hero, reemplaza la etiqueta `<img src="assets/hero.svg" ...>` en `.hero-window` por un `<video autoplay muted loop playsinline>`.
-
-## Reemplazar textos [COMPLETAR]
-
-Busca `[COMPLETAR]` y `[TESTIMONIO DE EJEMPLO]` en `index.html`. Pendientes: dirección y referencias de llegada, capacidad y equipamiento por cabaña, condiciones de servicios adicionales, testimonios reales, historia y datos legales. Confirma también el nombre comercial del negocio, tomado de `@faldeos.lalajuela`.
-
-## Quitar la sección «Historia» (opcional)
-
-Elimina `<section class="section" id="historia">...</section>` y los enlaces `#historia` del menú superior y del footer.
-
-## Paleta
-
-`#FCFAF6` blanco cal · `#F1ECE1` arena tibia · `#FFFFFF` blanco puro · `#1E232B` carbón · `#1D3C6A` azul añil profundo (acento) · `#DFC99B` trigo suave
-
+- `index.html` — Estructura semántica y secciones de la landing page.
+- `src/styles.css` — Sistema de diseño, diseño responsivo y estilos de componentes.
+- `src/main.js` — Navegación, formularios, carruseles, lightbox, modal de reseñas y animaciones.
+- `src/i18n.js` — Diccionario de traducciones y selector de idioma (`es`, `en`, `pt`).
+- `src/reviews-data.js` — Datos de las 20 reseñas de huéspedes.
+- `assets/` — Logotipo oficial y fotografías optimizadas.

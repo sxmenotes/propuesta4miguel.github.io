@@ -1,9 +1,25 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REVIEWS_DATA } from './reviews-data.js';
 import { initLanguageSwitcher, getLangStrings, translateServiceName } from './i18n.js';
 
-gsap.registerPlugin(ScrollTrigger);
+let gsap = null;
+let ScrollTrigger = null;
+
+async function loadGSAP() {
+  try {
+    const [gsapMod, stMod] = await Promise.all([
+      import('https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js'),
+      import('https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js')
+    ]);
+    gsap = gsapMod.default || gsapMod.gsap || gsapMod;
+    ScrollTrigger = stMod.ScrollTrigger || stMod.default;
+    if (gsap && ScrollTrigger && typeof gsap.registerPlugin === 'function') {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+  } catch {
+    gsap = null;
+    ScrollTrigger = null;
+  }
+}
 
 /**
  * ============================================================================
@@ -136,7 +152,7 @@ function initNavigation() {
     if (header) header.classList.toggle('nav-open', isOpen);
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
 
-    if (isOpen && !prefersReducedMotion) {
+    if (isOpen && gsap && !prefersReducedMotion) {
       const links = menu.querySelectorAll('a');
       gsap.fromTo(
         links,
@@ -182,7 +198,7 @@ function initGallery() {
 
         if (show) {
           group.style.opacity = '1';
-          if (!prefersReducedMotion) {
+          if (gsap && !prefersReducedMotion) {
             const items = group.querySelectorAll('figure, .gallery-card, .gallery-item, .photo-tile');
             gsap.fromTo(
               items,
@@ -203,7 +219,24 @@ function initGallery() {
     });
   });
 
-  // Slideshow automático cada 2 segundos en tarjetas multi-foto
+  // Slideshow automático cada 2 segundos (pausado cuando está fuera de pantalla)
+  const slideTimers = new Map();
+  const slideObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const box = entry.target;
+              const ctrl = slideTimers.get(box);
+              if (!ctrl) return;
+              if (entry.isIntersecting) ctrl.start();
+              else ctrl.stop();
+            });
+          },
+          { rootMargin: '120px 0px' }
+        )
+      : null;
+
   document.querySelectorAll('[data-slideshow]').forEach((box) => {
     const imgs = box.querySelectorAll('img');
     const dots = box.querySelectorAll('.slideshow-dot');
@@ -211,6 +244,7 @@ function initGallery() {
 
     const intervalMs = Number(box.getAttribute('data-slideshow')) || 2000;
     let idx = 0;
+    let timer = null;
 
     const showSlide = (nextIdx) => {
       idx = (nextIdx + imgs.length) % imgs.length;
@@ -218,12 +252,26 @@ function initGallery() {
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
     };
 
-    let timer = setInterval(() => showSlide(idx + 1), intervalMs);
-    box.addEventListener('mouseenter', () => clearInterval(timer));
-    box.addEventListener('mouseleave', () => {
-      clearInterval(timer);
+    const start = () => {
+      if (timer) return;
       timer = setInterval(() => showSlide(idx + 1), intervalMs);
-    });
+    };
+
+    const stop = () => {
+      if (!timer) return;
+      clearInterval(timer);
+      timer = null;
+    };
+
+    slideTimers.set(box, { start, stop });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+
+    if (slideObserver) {
+      slideObserver.observe(box);
+    } else {
+      start();
+    }
   });
 
   // Lightbox (soporta 1 foto o galería multi-foto)
@@ -245,7 +293,7 @@ function initGallery() {
     currentIndex = (index + currentSlides.length) % currentSlides.length;
     const slide = currentSlides[currentIndex];
     lightboxImg.src = slide.src;
-    lightboxImg.alt = slide.alt || 'Fotografía de Faldeos de La Lajuela';
+    lightboxImg.alt = slide.alt || 'Fotografía de Cabañas Boutique Faldeos La Lajuela';
     if (lightboxCaption) lightboxCaption.textContent = slide.caption || slide.alt || '';
 
     if (lightboxDots) {
@@ -254,7 +302,7 @@ function initGallery() {
       });
     }
 
-    if (!prefersReducedMotion) {
+    if (gsap && !prefersReducedMotion) {
       gsap.fromTo(
         lightboxImg,
         { opacity: 0.4, scale: 0.96 },
@@ -400,7 +448,7 @@ function initBookingSystem() {
       const active = selectedServices.has(s);
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
-      if (s === changedService && !prefersReducedMotion) {
+      if (s === changedService && gsap && !prefersReducedMotion) {
         gsap.fromTo(chip, { scale: 1.06 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       }
     });
@@ -412,7 +460,7 @@ function initBookingSystem() {
       btn.classList.toggle('is-added', active);
       btn.setAttribute('aria-pressed', String(active));
       btn.textContent = active ? t.serviceAdded : t.serviceAdd;
-      if (s === changedService && !prefersReducedMotion) {
+      if (s === changedService && gsap && !prefersReducedMotion) {
         gsap.fromTo(btn, { scale: 1.05 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
       }
     });
@@ -701,135 +749,30 @@ function clearFieldError(inputEl) {
 function initGSAPAnimations() {
   const revealEls = document.querySelectorAll('[data-reveal]');
 
-  if (prefersReducedMotion) {
-    revealEls.forEach((el) => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
     return;
   }
 
-  // 1. Hero Entrance Choreography
-  const heroTitle = document.getElementById('hero-title');
-  const heroSub = document.querySelector('.hero-sub');
-  const heroActions = document.querySelector('.hero-actions');
-  const heroBookingBar = document.querySelector('.hero-booking-bar');
-  const inlinePills = document.querySelectorAll('.inline-photo-pill');
-
-  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-  if (heroTitle) {
-    heroTl.fromTo(
-      heroTitle,
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.75, clearProps: 'transform' }
-    );
-  }
-
-  if (inlinePills.length > 0) {
-    heroTl.fromTo(
-      inlinePills,
-      { scale: 0.75, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'back.out(1.8)', clearProps: 'transform' },
-      '-=0.45'
-    );
-  }
-
-  if (heroSub) {
-    heroTl.fromTo(
-      heroSub,
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.55, clearProps: 'transform' },
-      '-=0.4'
-    );
-  }
-
-  if (heroActions) {
-    heroTl.fromTo(
-      heroActions,
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.5, clearProps: 'transform' },
-      '-=0.35'
-    );
-  }
-
-  if (heroBookingBar) {
-    heroTl.fromTo(
-      heroBookingBar,
-      { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, duration: 0.65, clearProps: 'transform' },
-      '-=0.3'
-    );
-  }
-
-  // 2. ScrollTrigger Reveals for [data-reveal]
-  revealEls.forEach((el) => {
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 92%',
-      once: true,
-      onEnter: () => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 26 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            ease: 'power3.out',
-             overwrite: 'auto',
-            clearProps: 'transform'
-          }
-        );
-      }
-    });
-  });
-
-  // 3. Subtle Image Parallax for [data-parallax]
-  document.querySelectorAll('[data-parallax]').forEach((img) => {
-    gsap.fromTo(
-      img,
-      { yPercent: -4 },
-      {
-        yPercent: 4,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: img.parentElement || img,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
         }
-      }
-    );
-  });
+      });
+    },
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.01 }
+  );
 
-  // 4. Perpetual Micro-Motion for [data-float]
-  const floatEls = document.querySelectorAll('[data-float]');
-  if (floatEls.length > 0) {
-    gsap.to(floatEls, {
-      y: -5,
-      duration: 2.6,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      stagger: 0.3
-    });
-  }
-
-  // 5. Animated scroll-cue arrow in Hero
-  const scrollCueArrow = document.querySelector('.scroll-cue-arrow');
-  if (scrollCueArrow) {
-    gsap.to(scrollCueArrow, {
-      y: 6,
-      duration: 1.05,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
-    });
-  }
+  revealEls.forEach((el) => observer.observe(el));
 }
 
 function initStaticStockFotosFallback() {
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+    img.decoding = 'async';
+  });
   document.querySelectorAll('img[src^="./stock-fotos/"]').forEach((img) => {
     const swapToParent = () => {
       const current = img.getAttribute('src');
@@ -883,7 +826,7 @@ function initReviewsModal() {
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    if (!prefersReducedMotion) {
+    if (gsap && !prefersReducedMotion) {
       const dialog = modal.querySelector('.reviews-modal-dialog');
       if (dialog) {
         gsap.fromTo(dialog, { opacity: 0, y: 20, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power3.out' });
