@@ -619,11 +619,13 @@
 
           <div class="gallery-filters" role="group" aria-label="Filtrar galería">
             <button type="button" class="filter-btn is-active" data-gallery-filter="all" aria-pressed="true" data-i18n="gal.f.all">Todas
-              (6)</button>
+              (12)</button>
             <button type="button" class="filter-btn" data-gallery-filter="interiores" aria-pressed="false" data-i18n="gal.f.int">Interiores
               (3)</button>
             <button type="button" class="filter-btn" data-gallery-filter="exteriores" aria-pressed="false" data-i18n="gal.f.ext">Exteriores
               (3)</button>
+            <button type="button" class="filter-btn" data-gallery-filter="videos" aria-pressed="false" data-i18n="gal.f.vid">Videos
+              (6)</button>
           </div>
         </div>
 
@@ -733,6 +735,117 @@
               </div>
               <figcaption data-i18n="gal.c6">Fauna libre alrededor de las cabañas</figcaption>
             </figure>
+          </div>
+        </div>
+
+        <!-- Videos -->
+        <div class="lookbook-group" data-gallery-group="videos" data-reveal>
+          <div class="lookbook-label">
+            <h3 data-i18n="gal.g3.t">Videos</h3>
+          </div>
+          <div class="video-frame-grid">
+            <div class="video-frame-card" data-video-index="0" tabindex="0" role="button" aria-label="Ampliar video" data-i18n-aria="gal.vidOpen">
+              <div class="video-frame-inner">
+                <video
+                  class="gallery-loop-video"
+                  src="./assets/videos/video-1.mp4"
+                  poster="./assets/videos/poster-1.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1280"
+                ></video>
+              </div>
+            </div>
+            <div class="video-frame-card video-frame-card--arch" data-video-index="1" tabindex="0" role="button" aria-label="Ampliar video" data-i18n-aria="gal.vidOpen">
+              <div class="video-frame-inner">
+                <video
+                  class="gallery-loop-video"
+                  src="./assets/videos/video-2.mp4"
+                  poster="./assets/videos/poster-2.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1280"
+                ></video>
+              </div>
+            </div>
+            <div class="video-frame-card" data-video-index="2" tabindex="0" role="button" aria-label="Ampliar video" data-i18n-aria="gal.vidOpen">
+              <div class="video-frame-inner">
+                <video
+                  class="gallery-loop-video"
+                  src="./assets/videos/video-3.mp4"
+                  poster="./assets/videos/poster-3.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1280"
+                ></video>
+              </div>
+            </div>
+            <div class="video-frame-card" data-video-index="3" tabindex="0" role="button" aria-label="Ampliar video" data-i18n-aria="gal.vidOpen">
+              <div class="video-frame-inner">
+                <video
+                  class="gallery-loop-video"
+                  src="./assets/videos/video-4.mp4"
+                  poster="./assets/videos/poster-4.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  width="720"
+                  height="1280"
+                ></video>
+              </div>
+            </div>
+            <div class="video-frame-card video-frame-card--arch" data-video-index="4" tabindex="0" role="button" aria-label="Ampliar video" data-i18n-aria="gal.vidOpen">
+              <div class="video-frame-inner">
+                <video
+                  class="gallery-loop-video"
+                  src="./assets/videos/video-5.mp4"
+                  poster="./assets/videos/poster-5.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  width="478"
+                  height="850"
+                ></video>
+              </div>
+            </div>
+            <div class="video-frame-card" data-video-index="5" tabindex="0" role="button" aria-label="Ampliar video" data-i18n-aria="gal.vidOpen">
+              <div class="video-frame-inner">
+                <video
+                  class="gallery-loop-video"
+                  src="./assets/videos/video-6.mp4"
+                  poster="./assets/videos/poster-6.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  width="576"
+                  height="1024"
+                ></video>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1117,6 +1230,7 @@
       <figure class="lightbox-figure">
         <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           alt="Vista ampliada" />
+        <video id="lightbox-video" class="lightbox-video" muted loop playsinline webkit-playsinline hidden></video>
         <figcaption id="lightbox-caption"></figcaption>
       </figure>
       <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente foto"
@@ -1142,7 +1256,7 @@
   </div>
 
   <div class="dev-watermark" aria-hidden="true">
-    <span>SV. Web Develop. C.L. v1</span>
+    <span>SV. Web Develop. C.L. v1.1</span>
   </div>
 
   <script type="module" src="./src/main.js"></script>

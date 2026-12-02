@@ -180,6 +180,71 @@ function initNavigation() {
 function initGallery() {
   const filterBtns = document.querySelectorAll('[data-gallery-filter]');
   const groups = document.querySelectorAll('[data-gallery-group]');
+  const loopVideos = document.querySelectorAll('.gallery-loop-video');
+
+  const isVideoVisible = (video) => {
+    const group = video.closest('[data-gallery-group]');
+    return !group || !group.hidden;
+  };
+
+  loopVideos.forEach((video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+  });
+
+  const videoObserver =
+    loopVideos.length && 'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target;
+              if (entry.isIntersecting && isVideoVisible(video)) {
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            });
+          },
+          { rootMargin: '200px 0px', threshold: 0.05 }
+        )
+      : null;
+
+  const syncVisibleVideos = () => {
+    loopVideos.forEach((video) => {
+      if (!isVideoVisible(video)) {
+        video.pause();
+        return;
+      }
+      const rect = video.getBoundingClientRect();
+      const inView = rect.bottom >= -200 && rect.top <= window.innerHeight + 200;
+      if (inView) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  };
+
+  if (videoObserver) {
+    loopVideos.forEach((video) => videoObserver.observe(video));
+  }
+
+  let videoScrollTick = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (videoScrollTick) return;
+      videoScrollTick = true;
+      requestAnimationFrame(() => {
+        videoScrollTick = false;
+        syncVisibleVideos();
+      });
+    },
+    { passive: true }
+  );
+  syncVisibleVideos();
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -199,7 +264,7 @@ function initGallery() {
         if (show) {
           group.style.opacity = '1';
           if (gsap && !prefersReducedMotion) {
-            const items = group.querySelectorAll('figure, .gallery-card, .gallery-item, .photo-tile');
+            const items = group.querySelectorAll('figure, .gallery-card, .gallery-item, .photo-tile, .video-frame-card');
             gsap.fromTo(
               items,
               { opacity: 0, y: 18, scale: 0.97 },
@@ -216,6 +281,8 @@ function initGallery() {
           }
         }
       });
+
+      syncVisibleVideos();
     });
   });
 
@@ -274,9 +341,10 @@ function initGallery() {
     }
   });
 
-  // Lightbox (soporta 1 foto o galería multi-foto)
+  // Lightbox (soporta 1 foto, galería multi-foto o videos en bucle)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxVideo = document.getElementById('lightbox-video');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
   const lightboxPrev = document.getElementById('lightbox-prev');
@@ -288,31 +356,65 @@ function initGallery() {
   let currentSlides = [];
   let currentIndex = 0;
 
+  const stopLightboxVideo = () => {
+    if (!lightboxVideo) return;
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
+    lightboxVideo.hidden = true;
+  };
+
   const renderLightboxSlide = (index) => {
     if (!currentSlides.length) return;
     currentIndex = (index + currentSlides.length) % currentSlides.length;
     const slide = currentSlides[currentIndex];
-    lightboxImg.src = slide.src;
-    lightboxImg.alt = slide.alt || 'Fotografía de Cabañas Boutique Faldeos La Lajuela';
-    if (lightboxCaption) lightboxCaption.textContent = slide.caption || slide.alt || '';
+
+    if (slide.type === 'video' && lightboxVideo) {
+      lightboxImg.hidden = true;
+      lightboxVideo.hidden = false;
+      lightboxVideo.poster = slide.poster || '';
+      lightboxVideo.src = slide.src;
+      lightboxVideo.muted = true;
+      lightboxVideo.defaultMuted = true;
+      lightboxVideo.loop = true;
+      lightboxVideo.playsInline = true;
+      lightboxVideo.play().catch(() => {});
+      if (lightboxCaption) {
+        lightboxCaption.textContent = slide.caption || '';
+        lightboxCaption.hidden = !slide.caption;
+      }
+    } else {
+      stopLightboxVideo();
+      lightboxImg.hidden = false;
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = slide.alt || 'Fotografía de Cabañas Boutique Faldeos La Lajuela';
+      if (lightboxCaption) {
+        const capText = slide.caption || slide.alt || '';
+        lightboxCaption.textContent = capText;
+        lightboxCaption.hidden = !capText;
+      }
+
+      if (gsap && !prefersReducedMotion) {
+        gsap.fromTo(
+          lightboxImg,
+          { opacity: 0.4, scale: 0.96 },
+          { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.out' }
+        );
+      }
+    }
 
     if (lightboxDots) {
       lightboxDots.querySelectorAll('button').forEach((d, i) => {
         d.classList.toggle('is-active', i === currentIndex);
       });
     }
-
-    if (gsap && !prefersReducedMotion) {
-      gsap.fromTo(
-        lightboxImg,
-        { opacity: 0.4, scale: 0.96 },
-        { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.out' }
-      );
-    }
   };
 
   const openLightboxGallery = (slides, startIndex = 0) => {
     currentSlides = slides;
+    if (slides.some((s) => s.type === 'video')) {
+      loopVideos.forEach((v) => v.pause());
+    }
     const isMulti = slides.length > 1;
     if (lightboxPrev) lightboxPrev.hidden = !isMulti;
     if (lightboxNext) lightboxNext.hidden = !isMulti;
@@ -322,7 +424,9 @@ function initGallery() {
         ? slides
             .map(
               (s, i) =>
-                `<button type="button" class="lightbox-dot" aria-label="Ver foto ${i + 1}: ${s.caption || ''}"></button>`
+                `<button type="button" class="lightbox-dot" aria-label="${
+                  s.caption ? `Ver elemento ${i + 1}: ${s.caption}` : `Ver elemento ${i + 1}`
+                }"></button>`
             )
             .join('')
         : '';
@@ -338,8 +442,11 @@ function initGallery() {
   };
 
   const closeLightbox = () => {
+    stopLightboxVideo();
+    lightboxImg.hidden = false;
     lightbox.hidden = true;
     document.body.style.overflow = '';
+    syncVisibleVideos();
   };
 
   document.querySelectorAll('[data-lightbox-gallery]').forEach((item) => {
@@ -389,11 +496,74 @@ function initGallery() {
     });
   });
 
+  const videoCards = Array.from(document.querySelectorAll('.video-frame-card[data-video-index]'));
+  if (videoCards.length) {
+    const videoSlides = videoCards
+      .map((card) => {
+        const v = card.querySelector('video');
+        return v
+          ? {
+              type: 'video',
+              src: v.currentSrc || v.getAttribute('src') || '',
+              poster: v.getAttribute('poster') || '',
+              caption: ''
+            }
+          : null;
+      })
+      .filter(Boolean);
+
+    videoCards.forEach((card, i) => {
+      const trigger = () => {
+        if (videoSlides.length) {
+          openLightboxGallery(videoSlides, Number(card.getAttribute('data-video-index')) || i);
+        }
+      };
+      card.addEventListener('click', trigger);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
+  }
+
   if (lightboxPrev) {
     lightboxPrev.addEventListener('click', () => renderLightboxSlide(currentIndex - 1));
   }
   if (lightboxNext) {
     lightboxNext.addEventListener('click', () => renderLightboxSlide(currentIndex + 1));
+  }
+  if (lightbox) {
+    let touchStartX = null;
+    let touchStartY = null;
+    lightbox.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 1 || lightbox.hidden) {
+          touchStartX = null;
+          touchStartY = null;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    lightbox.addEventListener(
+      'touchend',
+      (e) => {
+        if (touchStartX === null || touchStartY === null || !e.changedTouches.length || lightbox.hidden) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.3 && currentSlides.length > 1) {
+          renderLightboxSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      },
+      { passive: true },
+    );
   }
   if (lightboxClose) {
     lightboxClose.addEventListener('click', closeLightbox);
